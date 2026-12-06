@@ -20,5 +20,8 @@ if (chars < 1 || chars > 280) {
 if (text.includes('\n') || text.includes('\r')) {
   throw new Error('line must be a single line');
 }
+// Keep the line punchy: flag it if it ever drifts past two sentences.
+const sentences = text.split(/[.!?]+/).filter((s) => s.trim().length > 0).length;
+if (sentences > 2) throw new Error(`line has ${sentences} sentences, keep it to two at most`);
 writeFileSync(join(outDir, 'entry.txt'), text, 'utf8');
 console.log(`wrote entry.txt (${chars} chars)`);
